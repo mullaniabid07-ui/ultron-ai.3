@@ -1,0 +1,32 @@
+plugins {
+    id 'com.android.application'
+    id 'org.jetbrains.kotlin.android'
+}
+android {
+    namespace 'com.ultron.ai'
+    compileSdk 34
+    defaultConfig {
+        applicationId "com.ultron.ai"
+        minSdk 26
+        targetSdk 33
+        versionCode 3
+        versionName "1.03"
+    }
+    signingConfigs {
+        ultron {
+            storeFile file('ultron.jks')
+            storePassword 'ultron123'
+            keyAlias 'ultron'
+            keyPassword 'ultron123'
+        }
+    }
+    buildTypes {
+        debug { signingConfig signingConfigs.ultron }
+        release { signingConfig signingConfigs.ultron }
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+    kotlinOptions { jvmTarget = '17' }
+}
